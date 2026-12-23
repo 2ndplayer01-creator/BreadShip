@@ -1,5 +1,10 @@
 # BreadShip release notes
 
+## 0.2.7
+
+- Clean Ship keeps managed build staging out of recovery archives. Review a private archive locally, check the byte counts and confirm removal only for exact copies recoverable from retained installers.
+- Reopen an interrupted review to reconcile the remaining files with the original inventory. History, source, credentials, notices and uncertain files stay protected.
+
 ## 0.2.6
 
 **Beta preview for Windows x64 and Linux x64**
