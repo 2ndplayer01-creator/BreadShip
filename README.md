@@ -5,26 +5,36 @@
   </picture>
 </p>
 
-<p align="center"><strong>Understand the project. Follow the work. Decide what ships.</strong></p>
+<p align="center"><strong>Build with AI. Ship with confidence.</strong></p>
 
 <p align="center">
   <a href="#downloads">Downloads</a> · <a href="#first-run">First run</a> · <a href="#tutorial">Tutorial</a> · <a href="#workflows">Workflows</a> · <a href="#accounts-and-models">Models</a> · <a href="#local-mcp">MCP</a> · <a href="#project-github">GitHub</a> · <a href="#clean-ship">Clean Ship</a> · <a href="#environment-and-production">Delivery</a>
 </p>
 
-BreadShip is a desktop workspace for developing software with Bread. Open an existing project or start with an idea. Follow specialists as they document the code, investigate a bug or plan a feature. Review the evidence, answer questions and decide which changes can go ahead.
+BreadShip is a desktop workspace for building, maintaining and shipping software with AI. Bring your own project, choose your AI provider, and let Bread organize the work from discovery to delivery. You stay in control of every decision that matters.
 
-For example, suppose a discount looks right on the order screen but the refund is off by a cent. Start with the documented rounding rule, attach a redacted example, and ask for a failing test. Follow the fix in **Work**, check the new totals and review the proposed delivery separately.
+## What you can do
+
+- **Understand any project:** explore its code, generate structured documentation and trace decisions back to evidence.
+- **Build and improve:** brainstorm ideas, fix bugs, plan features, optimize performance and migrate existing projects with specialist agents.
+- **Stay in control:** follow task progress, review proposals and attach existing files without duplicating them.
+- **Manage GitHub:** link folders and branches, see synchronization at a glance, and preview the repository or release before you publish.
+- **Ship clean:** prepare a release, consolidate fixes, preserve recoverable history and manage older installers.
+- **Choose your AI:** connect Codex, Claude, Antigravity, OpenRouter or Ollama independently and select your own model.
+- **Learn and stay updated:** explore the interactive English and Brazilian Portuguese tutorial, and receive new-version notifications with in-app updates.
 
 ## Downloads
 
-**0.2.6 beta · Windows and Linux x64.** If you use 0.2.5, upgrade manually once when the verified release is available. That version has no update feed. Keep your project folders and existing profile in place.
+**0.2.6 beta · Windows and Linux x64**
 
-When a beta is published, open **Releases** in the public **BreadShip** repository. Choose the matching version and download both files from the same release. If the release or checksum is missing, wait for a verified pair. The installers are unsigned.
-
-| System | Package | Verification file |
+| System | Download | Verify |
 | --- | --- | --- |
-| Windows x64 | BreadShip.Setup.0.2.6.exe | Matching `.exe.sha256` |
-| Linux x64 | BreadShip-0.2.6-linux-x64.AppImage | Matching `.AppImage.sha256` |
+| Windows x64 | [Download Windows installer](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.2.6/BreadShip.Setup.0.2.6.exe) | [SHA-256](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.2.6/BreadShip.Setup.0.2.6.exe.sha256) |
+| Linux x64 | [Download Linux AppImage](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.2.6/BreadShip-0.2.6-linux-x64.AppImage) | [SHA-256](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.2.6/BreadShip-0.2.6-linux-x64.AppImage.sha256) |
+
+[Release notes and security scans](https://github.com/2ndplayer01-creator/BreadShip/releases/tag/v0.2.6) · [Changelog](CHANGELOG.md)
+
+Install once, then check for updates from inside BreadShip. If you use 0.2.5, upgrade manually once to 0.2.6; your projects and profile stay in place. Both packages are unsigned beta builds. Download the matching verification file before installing.
 
 Run the commands in the download folder. Use the actual downloaded filename if your browser or release host replaced spaces with periods. Compare all 64 hexadecimal characters. **Stop if they differ.**
 
