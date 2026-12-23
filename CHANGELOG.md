@@ -1,5 +1,15 @@
 # BreadShip release notes
 
+## 0.2.8
+
+**Unsigned beta for Windows x64 and Linux x64**
+
+- The Windows updater fixes a backup failure that could stop setup after the download reached 100%. If you encounter this on 0.2.6 or 0.2.7, you may need a one-time [direct installation](README.md#downloads).
+- Windows shows separate progress for downloading the package and preparing the update helper. BreadShip verifies the installed version before restart and preserves recovery images.
+- **Environment and production** shows the last verified local or SSH revision, check time, pending revision and latest recorded result. Vercel provides a dashboard link only. Its deployment status remains unverified.
+
+Microsoft Defender found no threats in either package. At the time of scanning, VirusTotal reported 0/49 detections in the [Windows security scan](https://www.virustotal.com/gui/file/75445d64858c35ca66df140d0e41af1b8ed94bdc2eb1d9af8e0602becc7e2b7c) and 0/63 in the [Linux security scan](https://www.virustotal.com/gui/file/52579dcae3a5bdac2a669cafcefe7d702f0ae78067c49cf7ba872b343750e776). Full live updater testing and graphical Linux startup remain unverified.
+
 ## 0.2.7
 
 - Clean Ship keeps managed build staging out of recovery archives. Review a private archive locally, check the byte counts and confirm removal only for exact copies recoverable from retained installers.
