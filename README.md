@@ -17,22 +17,22 @@ For example, suppose a discount looks right on the order screen but the refund i
 
 ## Downloads
 
-**0.2.5 beta · Windows and Linux x64 · manual downloads.** This build has no configured desktop update source. To upgrade, obtain and verify the new package yourself.
+**0.2.6 beta · Windows and Linux x64.** If you use 0.2.5, upgrade manually once when the verified release is available. That version has no update feed. Keep your project folders and existing profile in place.
 
 When a beta is published, open **Releases** in the public **BreadShip** repository. Choose the matching version and download both files from the same release. If the release or checksum is missing, wait for a verified pair. The installers are unsigned.
 
 | System | Package | Verification file |
 | --- | --- | --- |
-| Windows x64 | BreadShip Setup 0.2.5.exe | Matching `.exe.sha256` |
-| Linux x64 | BreadShip-0.2.5-linux-x64.AppImage | Matching `.AppImage.sha256` |
+| Windows x64 | BreadShip.Setup.0.2.6.exe | Matching `.exe.sha256` |
+| Linux x64 | BreadShip-0.2.6-linux-x64.AppImage | Matching `.AppImage.sha256` |
 
 Run the commands in the download folder. Use the actual downloaded filename if your browser or release host replaced spaces with periods. Compare all 64 hexadecimal characters. **Stop if they differ.**
 
 **Windows · PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\BreadShip Setup 0.2.5.exe'
-Get-Content -LiteralPath '.\BreadShip Setup 0.2.5.exe.sha256'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\BreadShip.Setup.0.2.6.exe'
+Get-Content -LiteralPath '.\BreadShip.Setup.0.2.6.exe.sha256'
 ```
 
 Quit BreadShip, including the tray process, then open the verified installer. It installs for your Windows account.
@@ -40,11 +40,20 @@ Quit BreadShip, including the tray process, then open the verified installer. It
 **Linux · terminal**
 
 ```sh
-sha256sum BreadShip-0.2.5-linux-x64.AppImage
-cat BreadShip-0.2.5-linux-x64.AppImage.sha256
+sha256sum BreadShip-0.2.6-linux-x64.AppImage
+cat BreadShip-0.2.6-linux-x64.AppImage.sha256
 ```
 
-After the comparison, run `chmod +x BreadShip-0.2.5-linux-x64.AppImage` and open `./BreadShip-0.2.5-linux-x64.AppImage` in a graphical session. The desktop libraries, `unshare` and unprivileged user namespaces must be available. If the launcher reports a sandbox problem, resolve that prerequisite with your system administrator. Keep sandboxing enabled.
+After the comparison, run `chmod +x BreadShip-0.2.6-linux-x64.AppImage` and open `./BreadShip-0.2.6-linux-x64.AppImage` in a graphical session. The desktop libraries, `unshare` and unprivileged user namespaces must be available. If the launcher reports a sandbox problem, resolve that prerequisite with your system administrator. Keep sandboxing enabled.
+
+### Updating from 0.2.6
+
+The installed app checks [public BreadShip releases](https://github.com/2ndplayer01-creator/BreadShip/releases) without your GitHub account at startup and every six hours. It retries on reconnect. Beta builds accept newer stable releases and GitHub prereleases. Stable builds accept only newer stable releases. Versions use numeric tags such as `v0.2.6`.
+
+- Choose **What's new** to read the release notes, **Later** to dismiss the offer or **Update** to download, verify and restart. **Update when finished** waits for active work.
+- For hands-off downloads, turn on **Help → Download and restart when idle**. This preference starts off. BreadShip waits for tasks to finish, a visible app window and a minute of system inactivity. Choose **Defer** during download or **Cancel wait** before restart. Turn the preference off to stop future automatic downloads.
+- BreadShip checks the x64 package and checksum file against their published sizes and GitHub SHA-256 digests, then compares the package with the checksum. It checks saved work before closing. Follow the Windows installer prompts. On Linux, keep the original AppImage in a writable folder you own.
+- If verification fails, keep the current installation and retry later. The manual steps above remain available. A matching hash checks file integrity. Follow operating system security prompts and verify the source.
 
 ## First run
 
@@ -54,7 +63,7 @@ After the comparison, run `chmod +x BreadShip-0.2.5-linux-x64.AppImage` and open
 
 ## Tutorial
 
-Open **Help → Tutorial** to try the calculator project. Follow the highlighted controls through a fictional account, documentation, a defect, a percentage feature and delivery checks. The examples include GitHub and local MCP. You can replay the tutorial offline. Its recorded screens and simulated destinations leave your own projects and servers alone.
+Open **Help → Tutorial** to try the calculator project. Follow the highlighted controls through a fictional account, documentation, a defect, a percentage feature and delivery checks. Choose a chapter to jump to folder linking and branch status, GitHub previews, local MCP, Clean Ship or app updates. If you leave early, you can resume in the same window. Replay works offline. Its recorded screens and simulated destinations leave your own projects and servers alone.
 
 ## Projects and documentation
 
@@ -136,10 +145,11 @@ A confirmed documentation request can start a run. Documentation review, bug fix
 - **First push.** Use one reviewed root commit on the destination’s default branch. If the folder needs preparation, **Ask Bread to help prepare this folder** opens an editable request. Keep existing history unless you intend to create a new root. Choose **Private** by default. Bread can create an empty private repository with your approval. For an existing public repository you own, choose **Existing public repository** explicitly. Bread checks for workflow files before requesting Actions permissions.
 - **Check the preview.** Compare the repository ID, visibility, branch, commit, tree and paths. The local preview approximates the page from the reviewed files. Links are inactive and some images are omitted. A public push exposes the files, message and author details. After confirmation Bread verifies the remote commit and links `origin`. If the outcome is uncertain, check the destination before retrying.
 - **Work on branches.** Right-click the project to manage branches. Open a GitHub branch, create a local branch from local main or link a folder already on that branch. Check which folder and branch are active before changing files.
+- **Read the branch light.** Green means the checked commits match and the folder is clean. Amber means local edits, commits ahead or a local-only branch. Red means behind, diverged or a binding mismatch. Gray means offline or unverified. Hover for the repository, folder, branch, commit comparison and last check when available. On red, open **Project GitHub** and review the destination and history. Background checks leave both copies unchanged.
 - **Transfer commits.** Check the source, destination, account, history and pending changes in the review. An approved push updates a branch. Release assets have a separate review.
-- **Release a project.** Use **Project GitHub → Review new release**. Check the synced main branch, version, commit, repository visibility, notes, filenames and hashes. Editing a tracked document requires a local save and a new review after the commit reaches GitHub. Reopen an expired or changed review. Only this screen can authorize publication. Chat, MCP and commit transfer approvals cannot authorize it.
+- **Release a project.** Use **Project GitHub → Review new release**. Check the synced main branch, version, commit, repository visibility, notes, filenames and hashes. Editing a tracked document requires a local save and a new review after the commit reaches GitHub. If the review expires, choose **Refresh preview**. Check your retained draft against the newly verified destination, commit, tree and assets before confirming again. After confirmation, follow the draft, tag, individual uploads, checksum verification and publication status. If the result is uncertain, check it before retrying. Only this screen can authorize publication. Chat, MCP and commit transfer approvals cannot authorize it.
 
-Windows includes GitHub CLI for the account workflows. On Linux, use an installed GitHub CLI. A project’s GitHub connection is independent of BreadShip’s own manual downloads.
+Windows includes GitHub CLI for the account workflows. On Linux, use an installed GitHub CLI. Project connections are independent of the public app update feed.
 
 ## Clean Ship
 
@@ -189,7 +199,7 @@ Open **Environment and production** to check the selected project, environment a
 
 The beta checks cover selected workflows, package contents and notices. The tutorial uses simulations. Package verification does not establish installation on your machine, Linux graphical startup, a live session with every provider or a successful production deployment.
 
-When reporting a problem through the public project’s available feedback channel, include the version, operating system, workflow, expected result and the last step you saw. A small fictional example is often enough. Remove tokens, absolute paths, private repository details and customer data from screenshots and logs.
+Open **Help → Prepare feedback** to create a local summary with the app version, platform, workflow and issue. Review and copy it, then add the expected result and the last step you saw before sharing it through your chosen channel. BreadShip sends nothing automatically. A small fictional example is often enough. Remove tokens, absolute paths, private repository details and customer data from screenshots and logs.
 
 ## Licenses and library sources
 
@@ -198,6 +208,6 @@ See `resources/app/LICENSE` for binary use and the full inherited MIT license. O
 Both x64 packages use FFmpeg under LGPL 2.1 or later and ELK and elkjs under EPL 2.0. Platform components include StdUtils on Windows and libfuse on Linux under LGPL. You may modify, relink or replace the libraries and reverse engineer the application to debug those modifications.
 
 - **Windows:** Open the installation folder containing `BreadShip.exe`, then `resources\third-party\SOURCES.txt`.
-- **Linux:** From a writable folder, run `./BreadShip-0.2.5-linux-x64.AppImage --appimage-extract` on the verified image. Open `squashfs-root/resources/third-party/SOURCES.txt`.
+- **Linux:** From a writable folder, run `./BreadShip-0.2.6-linux-x64.AppImage --appimage-extract` on the verified image. Open `squashfs-root/resources/third-party/SOURCES.txt`.
 
 That directory contains the license texts, compressed source archives and build and replacement instructions, including the MPL 2.0 go-version source on Windows. No repository account is needed to read or extract them.
