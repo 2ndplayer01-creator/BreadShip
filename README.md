@@ -29,6 +29,8 @@ BreadShip is a desktop workspace for building, maintaining and shipping software
 
 Use the [official releases page](https://github.com/2ndplayer01-creator/BreadShip/releases) to confirm that **v0.3.4** is available as a stable release. Download the package for your system and its matching checksum.
 
+**Windows security notice.** At the time of scanning, [VirusTotal reported 2/48 detections for Windows](https://www.virustotal.com/gui/file/55dec1ffeb885122693481df0c80caf351837a3f7b7d0db4ed8775ef69d4dc8b/detection) and [0/63 for Linux](https://www.virustotal.com/gui/file/da90daa7ff16eda3c6ab15463b8c5976301daa480c5d6d2ee6f3e12d6811eb5f/detection). We are aware of both Windows alerts. We will investigate their cause and work to address the findings in the next update. Neither alert has been confirmed as a false positive. See the [release notes](CHANGELOG.md#034) for the individual results.
+
 | System | Download | Verify |
 | --- | --- | --- |
 | Windows x64 | [Full Windows installer](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.3.4/BreadShip.Setup.0.3.4.exe) | [SHA-256](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.3.4/BreadShip.Setup.0.3.4.exe.sha256) |

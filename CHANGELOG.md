@@ -6,6 +6,13 @@
 
 BreadShip stores workspace history in SQLite. During migration, you can review the last saved state before conversion. The original history is retained. Opening an older conversation does not resubmit its tasks or approvals.
 
+**VirusTotal results at the time of scanning**
+
+- [Windows installer](https://www.virustotal.com/gui/file/55dec1ffeb885122693481df0c80caf351837a3f7b7d0db4ed8775ef69d4dc8b/detection) — **2/48** detections. Arctic Wolf reported `Unsafe` and Trapmine reported `Suspicious.low.ml.score`. Microsoft reported `Undetected`.
+- [Linux AppImage](https://www.virustotal.com/gui/file/da90daa7ff16eda3c6ab15463b8c5976301daa480c5d6d2ee6f3e12d6811eb5f/detection) — **0/63** detections.
+
+We are aware of both Windows alerts. We will investigate what triggered them and whether either is a false positive. We will work to address the findings in the next update. Neither alert has been confirmed as a false positive.
+
 **Upgrading directly from 0.2.8**
 
 - **Windows** — Save your work and let active tasks finish. Leave BreadShip open and run the verified full installer `BreadShip.Setup.0.3.4.exe` directly. The old **Update** button cannot complete this migration. Quit from the system tray when prompted, review the saved history, then open 0.3.4 from the normal shortcut when asked.
