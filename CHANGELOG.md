@@ -1,5 +1,20 @@
 # BreadShip release notes
 
+## 0.3.4
+
+**BreadShip 0.3.4 · Windows and Linux x64**
+
+BreadShip stores workspace history in SQLite. During migration, you can review the last saved state before conversion. The original history is retained. Opening an older conversation does not resubmit its tasks or approvals.
+
+**Upgrading directly from 0.2.8**
+
+- **Windows** — Save your work and let active tasks finish. Leave BreadShip open and run the verified full installer `BreadShip.Setup.0.3.4.exe` directly. The old **Update** button cannot complete this migration. Quit from the system tray when prompted, review the saved history, then open 0.3.4 from the normal shortcut when asked.
+- **Linux** — Save your work, quit BreadShip completely and keep the original AppImage. Verify `BreadShip-0.3.4-linux-x64.AppImage`, make it executable and open it in a graphical session. Review the saved history before continuing.
+
+No intermediate release is required. Verify each download against its matching `.sha256` file. If migration stops, keep the original files and follow the recovery prompt. Do not open a converted profile with an older version.
+
+The full Windows installation and upgrade sequence was not tested end to end for this release.
+
 ## 0.2.8
 
 **Unsigned beta for Windows x64 and Linux x64**

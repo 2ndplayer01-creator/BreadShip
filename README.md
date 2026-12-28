@@ -25,44 +25,52 @@ BreadShip is a desktop workspace for building, maintaining and shipping software
 
 ## Downloads
 
-**0.2.8 beta · Windows and Linux x64**
+**BreadShip 0.3.4 · Windows and Linux x64**
+
+Use the [official releases page](https://github.com/2ndplayer01-creator/BreadShip/releases) to confirm that **v0.3.4** is available as a stable release. Download the package for your system and its matching checksum.
 
 | System | Download | Verify |
 | --- | --- | --- |
-| Windows x64 | [Download Windows installer](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.2.8/BreadShip.Setup.0.2.8.exe) | [SHA-256](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.2.8/BreadShip.Setup.0.2.8.exe.sha256) |
-| Linux x64 | [Download Linux AppImage](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.2.8/BreadShip-0.2.8-linux-x64.AppImage) | [SHA-256](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.2.8/BreadShip-0.2.8-linux-x64.AppImage.sha256) |
+| Windows x64 | [Full Windows installer](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.3.4/BreadShip.Setup.0.3.4.exe) | [SHA-256](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.3.4/BreadShip.Setup.0.3.4.exe.sha256) |
+| Linux x64 | [Linux AppImage](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.3.4/BreadShip-0.3.4-linux-x64.AppImage) | [SHA-256](https://github.com/2ndplayer01-creator/BreadShip/releases/download/v0.3.4/BreadShip-0.3.4-linux-x64.AppImage.sha256) |
 
-[Release notes](https://github.com/2ndplayer01-creator/BreadShip/releases/tag/v0.2.8) · [Changelog](CHANGELOG.md)
+[Release notes](CHANGELOG.md#034)
 
-**Upgrading on Windows?** If 0.2.6 or 0.2.7 stops at 100% before setup opens, you may need to install 0.2.8 directly once. If you use 0.2.5, upgrade manually. Keep your projects and profile in place. Both packages are unsigned beta builds. Verify your download against the matching checksum before installing.
+### Upgrading directly from 0.2.8
 
-Run the commands in the download folder. Use the actual downloaded filename if your browser or release host replaced spaces with periods. Compare all 64 hexadecimal characters. **Stop if they differ.**
+Save your work and wait for active tasks to finish. Keep the existing installation and profile in place. No intermediate release is required. The migration review shows the last saved state. Changes held only in memory may be missing. Review the history before accepting the conversion to SQLite.
+
+**Windows** — Keep BreadShip open while you start the full installer. The 0.2.8 **Update** button cannot complete this migration. When prompted, exit BreadShip from the system tray. Check the saved history, confirm the migration and use the normal shortcut when the installer asks you to open 0.3.4. The full Windows installation and upgrade sequence was not tested end to end for this release.
+
+**Linux** — Quit BreadShip completely. Keep the old AppImage and open the verified 0.3.4 AppImage in a graphical session. Follow the review prompts.
+
+If migration stops, preserve the profile, installer and recovery files. Follow the recovery prompt. Do not replace the database by hand or open a converted profile with an older version.
+
+### Verify your download
+
+Run these commands in the download folder before launching the package. Adjust the filename if your browser renamed it. Compare all 64 hexadecimal characters against the first hash in the checksum file. **Stop if they differ.** The second Windows checksum line identifies the installed files and should remain intact.
 
 **Windows · PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\BreadShip.Setup.0.2.8.exe'
-Get-Content -LiteralPath '.\BreadShip.Setup.0.2.8.exe.sha256'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\BreadShip.Setup.0.3.4.exe'
+Get-Content -LiteralPath '.\BreadShip.Setup.0.3.4.exe.sha256'
 ```
 
-Quit BreadShip, including the tray process, then open the verified installer. It installs for your Windows account.
+Open the verified full installer under your normal Windows account.
 
 **Linux · terminal**
 
 ```sh
-sha256sum BreadShip-0.2.8-linux-x64.AppImage
-cat BreadShip-0.2.8-linux-x64.AppImage.sha256
+sha256sum BreadShip-0.3.4-linux-x64.AppImage
+cat BreadShip-0.3.4-linux-x64.AppImage.sha256
 ```
 
-After the comparison, run `chmod +x BreadShip-0.2.8-linux-x64.AppImage` and open `./BreadShip-0.2.8-linux-x64.AppImage` in a graphical session. The desktop libraries, `unshare` and unprivileged user namespaces must be available. If the launcher reports a sandbox problem, resolve that prerequisite with your system administrator. Keep sandboxing enabled.
+After the comparison, run `chmod +x BreadShip-0.3.4-linux-x64.AppImage` and open `./BreadShip-0.3.4-linux-x64.AppImage`. The desktop libraries, `unshare` and unprivileged user namespaces must be available. If the launcher reports a sandbox problem, resolve that prerequisite with your system administrator. Keep sandboxing enabled.
 
-### Updating from 0.2.6
+### Future updates
 
-Windows uses the updater in your current installation. Older versions can fail while backing up the app after the download finishes. If this happens, check your saved work and let active tasks finish. Keep the recovery folder named in any warning intact. Follow the manual installation steps above and avoid restoring a partial backup.
-
-Starting with 0.2.8, the Windows updater copies application archives as files during backup. It shows separate progress for the download and update helper preparation, then checks the installed version before restarting.
-
-The installed app checks [public BreadShip releases](https://github.com/2ndplayer01-creator/BreadShip/releases) without your GitHub account at startup and every six hours. It retries on reconnect. Beta builds accept newer stable releases and GitHub prereleases. Stable builds accept only newer stable releases. Versions use numeric tags such as `v0.2.8`.
+The installed app checks [public BreadShip releases](https://github.com/2ndplayer01-creator/BreadShip/releases) without your GitHub account at startup and every six hours. It retries on reconnect. Beta builds accept newer stable releases and GitHub prereleases. Stable builds accept only newer stable releases.
 
 - Choose **What's new** to read the release notes, **Later** to dismiss the offer or **Update** to download, verify and restart. **Update when finished** waits for active work.
 - For hands-off downloads, turn on **Help → Download and restart when idle**. This preference starts off. BreadShip waits for tasks to finish, a visible app window and a minute of system inactivity. Choose **Defer** during download or **Cancel wait** before restart. Turn the preference off to stop future automatic downloads.
@@ -213,7 +221,7 @@ Open **Environment and production** and check **Deployment** for the selected de
 
 ## Verification and feedback
 
-The beta checks cover selected workflows, package contents and notices. The tutorial uses simulations. Package verification does not establish installation on your machine, Linux graphical startup, a live session with every provider or a successful production deployment.
+The tutorial uses simulations. Review the release notes for platform-specific limits. A matching checksum confirms file integrity. It does not establish compatibility with your desktop, AI provider or deployment environment.
 
 Open **Help → Prepare feedback** to create a local summary with the app version, platform, workflow and issue. Review and copy it, then add the expected result and the last step you saw before sharing it through your chosen channel. BreadShip sends nothing automatically. A small fictional example is often enough. Remove tokens, absolute paths, private repository details and customer data from screenshots and logs.
 
@@ -224,6 +232,6 @@ See `resources/app/LICENSE` for binary use and the full inherited MIT license. O
 Both x64 packages use FFmpeg under LGPL 2.1 or later and ELK and elkjs under EPL 2.0. Platform components include StdUtils on Windows and libfuse on Linux under LGPL. You may modify, relink or replace the libraries and reverse engineer the application to debug those modifications.
 
 - **Windows:** Open the installation folder containing `BreadShip.exe`, then `resources\third-party\SOURCES.txt`.
-- **Linux:** From a writable folder, run `./BreadShip-0.2.8-linux-x64.AppImage --appimage-extract` on the verified image. Open `squashfs-root/resources/third-party/SOURCES.txt`.
+- **Linux:** From a writable folder, run `./BreadShip-0.3.4-linux-x64.AppImage --appimage-extract` on the verified image. Open `squashfs-root/resources/third-party/SOURCES.txt`.
 
 That directory contains the license texts, compressed source archives and build and replacement instructions, including the MPL 2.0 go-version source on Windows. No repository account is needed to read or extract them.
